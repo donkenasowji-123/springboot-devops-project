@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -28,5 +29,12 @@ pipeline {
                                  fingerprint: true
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t springboot-devops-app:v3 .'
+            }
+        }
     }
 }
+
